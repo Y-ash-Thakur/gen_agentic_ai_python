@@ -5,6 +5,7 @@ def require_admin(func):
     def wrapper(user_role):
         if user_role != "admin":
             print("Access denied: Admins only")
+            return None
         else:
             return func(user_role)
     return wrapper
